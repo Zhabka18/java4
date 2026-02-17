@@ -1,8 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
-<%@ page import="com.example.studentgroups.model.Group" %>
+<%@ page import="com.example.books.model.Book" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%
-    Group group = (Group) request.getAttribute("group");
+    Book group = (Book) request.getAttribute("group");
 %>
 <!DOCTYPE html>
 <html lang="en">

@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.example.studentgroups.model.Qualification" %>
+<%@ page import="com.example.books.model.Qualification" %>
 <%
     Qualification qualification = (Qualification) request.getAttribute("qualification");
 %>

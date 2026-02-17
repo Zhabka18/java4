@@ -1,27 +1,26 @@
-package com.example.studentgroups.dao;
+package com.example.books.dao;
 
-import com.example.studentgroups.model.Speciality;
+import com.example.books.model.Qualification;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpecialityDAO {
+public class QualificationDAO {
 
-    public List<Speciality> getAll() {
-        List<Speciality> list = new ArrayList<>();
-        String sql = "SELECT * FROM speciality";
+    public List<Qualification> getAll() {
+        List<Qualification> list = new ArrayList<>();
+        String sql = "SELECT * FROM qualification";
 
         try (Connection conn = DBConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
-                Speciality s = new Speciality();
-                s.setId(rs.getInt("id"));
-                s.setNameSpeciality(rs.getString("namespeciality"));
-                s.setProfile(rs.getString("profile"));
-                list.add(s);
+                Qualification q = new Qualification();
+                q.setId(rs.getInt("id"));
+                q.setNameQualification(rs.getString("namequalification"));
+                list.add(q);
             }
 
         } catch (SQLException e) {
@@ -30,36 +29,33 @@ public class SpecialityDAO {
 
         return list;
     }
-    public void add(Speciality speciality) {
-        String sql = "INSERT INTO speciality (namespeciality, profile) VALUES (?, ?)";
+    public void add(Qualification qualification) {
+        String sql = "INSERT INTO qualification (namequalification) VALUES (?)";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, speciality.getNameSpeciality());
-            stmt.setString(2, speciality.getProfile());
+            stmt.setString(1, qualification.getNameQualification());
             stmt.executeUpdate();
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
+
 
     public void delete(int id) {
-        String sql = "DELETE FROM speciality WHERE id = ?";
-
+        String sql = "DELETE FROM qualification WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-
             stmt.setInt(1, id);
             stmt.executeUpdate();
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
-    public Speciality getById(int id) {
-        String sql = "SELECT * FROM speciality WHERE id = ?";
+    public Qualification getById(int id) {
+        String sql = "SELECT * FROM qualification WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -67,11 +63,10 @@ public class SpecialityDAO {
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                Speciality s = new Speciality();
-                s.setId(rs.getInt("id"));
-                s.setNameSpeciality(rs.getString("namespeciality"));
-                s.setProfile(rs.getString("profile"));
-                return s;
+                Qualification q = new Qualification();
+                q.setId(rs.getInt("id"));
+                q.setNameQualification(rs.getString("namequalification"));
+                return q;
             }
 
         } catch (SQLException e) {
@@ -79,14 +74,14 @@ public class SpecialityDAO {
         }
         return null;
     }
-    public void update(Speciality speciality) {
-        String sql = "UPDATE speciality SET namespeciality = ?, profile = ? WHERE id = ?";
+
+    public void update(Qualification qualification) {
+        String sql = "UPDATE qualification SET namequalification = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, speciality.getNameSpeciality());
-            stmt.setString(2, speciality.getProfile());
-            stmt.setInt(3, speciality.getId());
+            stmt.setString(1, qualification.getNameQualification());
+            stmt.setInt(2, qualification.getId());
 
             stmt.executeUpdate();
 
@@ -94,5 +89,6 @@ public class SpecialityDAO {
             e.printStackTrace();
         }
     }
+
 
 }

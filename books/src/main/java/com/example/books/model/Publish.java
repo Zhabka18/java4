@@ -1,4 +1,4 @@
-package com.example.studentgroups.model;
+package com.example.books.model;
 
 public class Qualification {
     private int id;

@@ -1,7 +1,7 @@
-package com.example.studentgroups.servlet;
+package com.example.books.servlet;
 
-import com.example.studentgroups.dao.FormEducationDAO;
-import com.example.studentgroups.model.FormEducation;
+import com.example.books.dao.FormEducationDAO;
+import com.example.books.model.FormEducation;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

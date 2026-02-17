@@ -1,7 +1,7 @@
-package com.example.studentgroups.servlet;
+package com.example.books.servlet;
 
-import com.example.studentgroups.dao.QualificationDAO;
-import com.example.studentgroups.model.Qualification;
+import com.example.books.dao.QualificationDAO;
+import com.example.books.model.Qualification;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

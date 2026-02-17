@@ -1,7 +1,7 @@
-package com.example.studentgroups.servlet;
+package com.example.books.servlet;
 
-import com.example.studentgroups.dao.*;
-import com.example.studentgroups.model.Group;
+import com.example.books.dao.*;
+import com.example.books.model.Book;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -12,14 +12,14 @@ import java.io.IOException;
 @WebServlet("/edit-group")
 public class GroupEditServlet extends HttpServlet {
 
-    private final GroupDAO groupDAO = new GroupDAO();
+    private final BookDAO bookDAO = new BookDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
         int id = Integer.parseInt(req.getParameter("id"));
-        Group group = groupDAO.getGroupById(id);
+        Book group = bookDAO.getGroupById(id);
 
         req.setAttribute("group", group);
         req.setAttribute("specialities", new SpecialityDAO().getAll());
@@ -35,7 +35,7 @@ public class GroupEditServlet extends HttpServlet {
 
         req.setCharacterEncoding("UTF-8");
 
-        Group group = new Group();
+        Book group = new Book();
         group.setId(Integer.parseInt(req.getParameter("id")));
         group.setIdSpeciality(Integer.parseInt(req.getParameter("idSpeciality")));
         group.setIdQualification(Integer.parseInt(req.getParameter("idQualification")));
@@ -46,7 +46,7 @@ public class GroupEditServlet extends HttpServlet {
         group.setCountStudent(Integer.parseInt(req.getParameter("countStudent")));
         group.setCountSubgroup(Integer.parseInt(req.getParameter("countSubgroup")));
 
-        groupDAO.updateGroup(group);
+        bookDAO.updateGroup(group);
 
         resp.sendRedirect("groups");
     }

@@ -1,11 +1,10 @@
-package com.example.studentgroups.servlet;
+package com.example.books.servlet;
 
-import com.example.studentgroups.dao.SpecialityDAO;
-import com.example.studentgroups.dao.QualificationDAO;
-import com.example.studentgroups.dao.FormEducationDAO;
+import com.example.books.dao.QualificationDAO;
+import com.example.books.dao.FormEducationDAO;
 
-import com.example.studentgroups.dao.GroupDAO;
-import com.example.studentgroups.model.Group;
+import com.example.books.dao.BookDAO;
+import com.example.books.model.Book;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -17,7 +16,7 @@ import java.util.List;
 @WebServlet("/groups")
 public class GroupServlet extends HttpServlet {
 
-    private final GroupDAO groupDAO = new GroupDAO();
+    private final BookDAO bookDAO = new BookDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -27,9 +26,9 @@ public class GroupServlet extends HttpServlet {
 
         if ("openAdd".equals(action)) {
             // Передача списков в форму добавления
-            req.setAttribute("specialities", new SpecialityDAO().getAll());
+            req.setAttribute("author", new SpecialityDAO().getAll());
             req.setAttribute("qualifications", new QualificationDAO().getAll());
-            req.setAttribute("formeducations", new FormEducationDAO().getAll());
+
 
             // Перенаправление на add-group.jsp
             req.getRequestDispatcher("/add-group.jsp").forward(req, resp);
@@ -41,7 +40,7 @@ public class GroupServlet extends HttpServlet {
         String name = req.getParameter("name");
         String courseStr = req.getParameter("course");
 
-        List<Group> groups;
+        List<Book> groups;
         if ((faculty != null && !faculty.isEmpty()) ||
                 (name != null && !name.isEmpty()) ||
                 (courseStr != null && !courseStr.isEmpty())) {
@@ -51,9 +50,9 @@ public class GroupServlet extends HttpServlet {
                 course = Integer.parseInt(courseStr);
             } catch (Exception ignored) {}
 
-            groups = groupDAO.searchGroups(faculty, name, course);
+            groups = bookDAO.searchBooks(faculty, name, course);
         } else {
-            groups = groupDAO.getAllGroups();
+            groups = bookDAO.getAllBooks();
         }
 
         req.setAttribute("groups", groups);
@@ -76,7 +75,7 @@ public class GroupServlet extends HttpServlet {
 
         if ("delete".equals(action)) {
             int id = Integer.parseInt(req.getParameter("id"));
-            groupDAO.deleteGroup(id);
+            bookDAO.deleteGroup(id);
             resp.sendRedirect("groups");
             return;
         }
@@ -93,7 +92,7 @@ public class GroupServlet extends HttpServlet {
         System.out.println("countSubgroup: " + req.getParameter("countSubgroup"));
 
         // 💡 Преобразуем и сохраняем
-        Group group = new Group();
+        Book group = new Book();
         group.setIdSpeciality(Integer.parseInt(req.getParameter("idSpeciality")));
         group.setIdQualification(Integer.parseInt(req.getParameter("idQualification")));
         group.setIdFormEducation(Integer.parseInt(req.getParameter("idFormEducation")));
@@ -103,7 +102,7 @@ public class GroupServlet extends HttpServlet {
         group.setCountStudent(Integer.parseInt(req.getParameter("countStudent")));
         group.setCountSubgroup(Integer.parseInt(req.getParameter("countSubgroup")));
 
-        groupDAO.addGroup(group);
+        bookDAO.addGroup(group);
 
         resp.sendRedirect("groups");
     }

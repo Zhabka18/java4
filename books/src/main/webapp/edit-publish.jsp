@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.example.studentgroups.model.FormEducation" %>
+<%@ page import="com.example.books.model.FormEducation" %>
 <%
     FormEducation form = (FormEducation) request.getAttribute("formeducation");
 %>

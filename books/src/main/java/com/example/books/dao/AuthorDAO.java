@@ -1,6 +1,6 @@
-package com.example.studentgroups.dao;
+package com.example.books.dao;
 
-import com.example.studentgroups.model.FormEducation;
+import com.example.books.model.FormEducation;
 import java.sql.*;
 import java.util.*;
 
